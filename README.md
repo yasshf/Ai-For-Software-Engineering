@@ -1,70 +1,98 @@
-# Getting Started with Create React App
+# InterviewPrep AI Frontend 💼
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React frontend application that connects to a NestJS backend to generate personalized interview questions for any job title.
+
+## Features
+
+- 🎯 **Job Title Input**: Enter any job title to generate relevant interview questions
+- 🤖 **AI-Powered**: Connects to your NestJS backend for intelligent question generation
+- 💫 **Modern UI**: Clean, responsive design with loading states and error handling
+- 📱 **Mobile Friendly**: Fully responsive design that works on all devices
+- ⚡ **Fast & Smooth**: Optimized performance with proper loading states
+
+## Prerequisites
+
+- Node.js (v14 or higher)
+- Your NestJS backend running on `http://localhost:5000`
+
+## Installation & Setup
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Start the development server:**
+   ```bash
+   npm start
+   ```
+
+3. **Open your browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── QuestionForm.jsx      # Input form with job title and generate button
+│   ├── QuestionForm.css      # Styling for the form component
+│   ├── QuestionList.jsx      # Displays generated questions and answers
+│   └── QuestionList.css      # Styling for the questions display
+├── services/
+│   └── api.js               # API service for backend communication
+├── App.js                   # Main application component
+├── App.css                  # Main application styling
+└── index.js                 # Application entry point
+```
+
+## API Integration
+
+The application connects to your NestJS backend at `http://localhost:5000/ai/generate` with the following:
+
+**Request:**
+```json
+{
+  "jobTitle": "Frontend Developer"
+}
+```
+
+**Response:**
+```json
+{
+  "items": [
+    {
+      "question": "What experience do you have with Frontend Developer?",
+      "answer": "I have relevant experience..."
+    }
+  ]
+}
+```
 
 ## Available Scripts
 
-In the project directory, you can run:
+- `npm start` - Runs the app in development mode
+- `npm test` - Launches the test runner
+- `npm run build` - Builds the app for production
+- `npm run eject` - Ejects from Create React App (one-way operation)
 
-### `npm start`
+## Technologies Used
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React 19** - Frontend framework
+- **Axios** - HTTP client for API requests
+- **CSS3** - Modern styling with gradients and animations
+- **Create React App** - Development environment
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Customization
 
-### `npm test`
+To modify the backend URL, update the `API_BASE_URL` in `src/services/api.js`:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```javascript
+const API_BASE_URL = 'http://your-backend-url:port';
+```
 
-### `npm run build`
+## Troubleshooting
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Connection Error**: Ensure your NestJS backend is running on `http://localhost:5000`
+- **CORS Issues**: Make sure your backend has CORS enabled for `http://localhost:3000`
+- **Build Issues**: Try deleting `node_modules` and running `npm install` again

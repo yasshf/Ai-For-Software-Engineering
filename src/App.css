@@ -1,38 +1,162 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f8f9ff 0%, #fef3f8 100%);
+  min-height: 100vh;
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.app-container {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  width: 100%;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.app-header {
+  text-align: left;
+  padding: 2rem 2rem 1rem;
+  margin: 0;
+}
+
+.app-title {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+}
+
+.app-subtitle {
+  font-size: 1.1rem;
+  color: #6b7280;
+  margin: 0;
+  font-weight: 400;
+}
+
+.app-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 2rem 2rem;
+}
+
+/* Centered Home hero card */
+.home-hero {
+  width: 100%;
+  min-height: calc(100vh - 140px);
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 2rem;
 }
 
-.App-link {
-  color: #61dafb;
+.home-card {
+  width: 100%;
+  max-width: 640px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px -15px rgba(79, 70, 229, 0.3), 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(79, 70, 229, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.home-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 80px -20px rgba(79, 70, 229, 0.35), 0 15px 40px -15px rgba(0, 0, 0, 0.15);
+}
+
+.home-card .app-header {
+  padding: 3rem 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.home-card .app-header .app-title {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.home-card .app-header .app-subtitle {
+  font-size: 1.05rem;
+  color: #6b7280;
+  line-height: 1.6;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.home-card .question-form {
+  padding: 0 2.5rem 3rem;
+}
+
+@media (max-width: 768px) {
+  .App {
+    padding: 0;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .app-container {
+    padding: 0 0 1.5rem 0;
+    border-radius: 0;
+  }
+  
+  .app-title {
+    font-size: 2.2rem;
+  }
+  
+  .app-subtitle {
+    font-size: 1rem;
+  }
+  
+  .app-header {
+    margin-bottom: 2rem;
+  }
+
+  .home-hero {
+    padding: 1rem;
+  }
+
+  .home-card {
+    border-radius: 20px;
+  }
+
+  .home-card .app-header {
+    padding: 2rem 1.5rem 1rem;
+  }
+
+  .home-card .app-header .app-title {
+    font-size: 2rem;
+  }
+
+  .home-card .app-header .app-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .home-card .question-form {
+    padding: 0 1.5rem 2rem;
   }
 }
